@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { COMPANY_INFO } from '../data/companyData';
 import { Logo } from './Logo';
-import { MessageCircle, Phone, Menu, X, FileText, ChevronRight } from 'lucide-react';
+import { MessageCircle, Phone, Menu, X, ChevronRight } from 'lucide-react';
 
 interface NavbarProps {
-  onOpenDesignGuide: () => void;
+  onOpenDesignGuide?: () => void;
   onSelectServiceForQuote?: (serviceId: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenDesignGuide }) => {
+export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -70,16 +70,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDesignGuide }) => {
 
           {/* Quick Actions */}
           <div className="hidden md:flex items-center gap-2.5">
-            {/* Design & Architecture Guide Button */}
-            <button
-              onClick={onOpenDesignGuide}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-amber-300 hover:text-white bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 rounded-lg transition-all"
-              title="Ver Guía de Estilo UI, Arquitectura y Wireframe UX"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">Guía de Estilo &</span> Arquitectura UX
-            </button>
-
             {/* Direct WhatsApp CTA */}
             <a
               href={COMPANY_INFO.whatsappUrl}
@@ -94,14 +84,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDesignGuide }) => {
 
           {/* Mobile Menu Toggle */}
           <div className="flex items-center gap-2 lg:hidden">
-            <button
-              onClick={onOpenDesignGuide}
-              className="p-2 text-amber-400 hover:text-white bg-slate-800/80 rounded-lg border border-slate-700"
-              title="Guía UI & UX"
-            >
-              <FileText className="w-4 h-4" />
-            </button>
-
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
