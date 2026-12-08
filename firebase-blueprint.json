@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "VacancyFlyer": {
+      "title": "VacancyFlyer",
+      "description": "Imagen de plaza vacante disponible publicada por el administrador de Optimum Talent.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Título o nombre del puesto vacante"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Nombre original del archivo (.jpg o .png)"
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["JPG", "PNG"],
+          "description": "Extensión permitida del archivo de imagen"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 950000,
+          "description": "Imagen optimizada en formato Data URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de publicación asignada por el servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de última modificación asignada por el servidor"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID del administrador autenticado que subió la vacante"
+        }
+      },
+      "required": [
+        "title",
+        "fileName",
+        "fileType",
+        "dataUrl",
+        "createdAt",
+        "updatedAt",
+        "authorUid"
+      ]
+    },
+    "DigitalSolutionLink": {
+      "title": "DigitalSolutionLink",
+      "description": "Enlace externo configurado por el administrador hacia cada plataforma digital de Optimum Talent.",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "pattern": "^https?://.+",
+          "description": "URL oficial de acceso a la plataforma digital"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de actualización asignada por el servidor"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID del administrador autenticado que configuró la URL"
+        }
+      },
+      "required": [
+        "url",
+        "updatedAt",
+        "updatedByUid"
+      ]
+    }
+  },
+  "firestore": {
+    "/vacancies/{vacancyId}": {
+      "schema": {
+        "$ref": "#/entities/VacancyFlyer"
+      },
+      "description": "Colección pública de lectura para mostrar todas las plazas vacantes; escritura restringida exclusivamente al administrador."
+    },
+    "/digital_solutions/{solutionId}": {
+      "schema": {
+        "$ref": "#/entities/DigitalSolutionLink"
+      },
+      "description": "Colección pública de lectura para mostrar los enlaces de las plataformas digitales; escritura restringida exclusivamente al administrador."
+    }
+  }
+}

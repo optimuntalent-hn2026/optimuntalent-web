@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'optimuntalent@gmail.com';
+    }
+
+    function isValidVacancy(data) {
+      return data.keys().hasAll(['title', 'fileName', 'fileType', 'dataUrl', 'createdAt', 'updatedAt', 'authorUid'])
+        && data.keys().hasOnly(['title', 'fileName', 'fileType', 'dataUrl', 'createdAt', 'updatedAt', 'authorUid'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.fileType is string && (data.fileType == 'JPG' || data.fileType == 'PNG')
+        && data.dataUrl is string && data.dataUrl.size() >= 20 && data.dataUrl.size() <= 950000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 && data.authorUid == request.auth.uid;
+    }
+
+    function isValidSolutionId(solutionId) {
+      return solutionId in ['talentup-academy', 'workplace-climate', 'optimum-ats'];
+    }
+
+    function isValidDigitalSolution(data) {
+      return data.keys().hasAll(['url', 'updatedAt', 'updatedByUid'])
+        && data.keys().hasOnly(['url', 'updatedAt', 'updatedByUid'])
+        && data.url is string && data.url.size() >= 10 && data.url.size() <= 500 && data.url.matches('^https?://.+')
+        && data.updatedAt is timestamp
+        && data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 128 && data.updatedByUid == request.auth.uid;
+    }
+
+    match /vacancies/{vacancyId} {
+      // Cualquier visitante público puede consultar las vacantes publicadas
+      allow get: if isValidId(vacancyId);
+      allow list: if true;
+
+      // Solo el administrador verificado puede subir, editar títulos o eliminar vacantes
+      allow create: if isAdmin()
+        && isValidId(vacancyId)
+        && isValidVacancy(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(vacancyId)
+        && isValidVacancy(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().authorUid == existing().authorUid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(vacancyId);
+    }
+
+    match /digital_solutions/{solutionId} {
+      // Visitantes públicos pueden ver las URLs configuradas para acceder a las plataformas
+      allow get: if isValidId(solutionId) && isValidSolutionId(solutionId);
+      allow list: if true;
+
+      // Solo el administrador verificado puede agregar, editar o eliminar enlaces de plataformas
+      allow create: if isAdmin()
+        && isValidId(solutionId)
+        && isValidSolutionId(solutionId)
+        && isValidDigitalSolution(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(solutionId)
+        && isValidSolutionId(solutionId)
+        && isValidDigitalSolution(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['url', 'updatedAt', 'updatedByUid']);
+
+      allow delete: if isAdmin()
+        && isValidId(solutionId)
+        && isValidSolutionId(solutionId);
+    }
+  }
+}

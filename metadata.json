@@ -1,0 +1,6 @@
+{
+  "name": "Optimum Talent",
+  "description": "Firma consultora experta en Reclutamiento, Capacitación y Desarrollo Organizacional en San Pedro Sula, Honduras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
