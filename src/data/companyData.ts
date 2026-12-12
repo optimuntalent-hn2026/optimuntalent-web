@@ -360,7 +360,7 @@ export const SERVICES_PORTFOLIO: ServiceItem[] = [
     category: 'organizacional',
     categoryLabel: 'Estructura & Gestión',
     iconName: 'HeartHandshake',
-    badge: 'Método Científico Anónimo',
+    badge: 'Método Científico Cuantitativo y Cualitativo',
     targetAudience: 'Gerentes de RRHH y Directores Generales que notan desmotivación, quejas, rumores o incremento en índices de rotación.',
     businessImpact: 'Aumento del índice de compromiso (engagement), menor ausentismo y fortalecimiento de la cultura empresarial.',
     process: [

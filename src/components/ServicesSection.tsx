@@ -119,11 +119,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               >
                 {/* Card Top Banner / Category Badge */}
                 <div className="p-6 pb-4 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className={`w-12 h-12 rounded-xl ${colors.iconBg} flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className={`w-12 h-12 shrink-0 rounded-xl ${colors.iconBg} flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}>
                       <DynamicIcon name={service.iconName} className="w-6 h-6" />
                     </div>
-                    <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${colors.badge}`}>
+                    <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md text-right leading-snug ${colors.badge}`}>
                       {service.badge}
                     </span>
                   </div>
