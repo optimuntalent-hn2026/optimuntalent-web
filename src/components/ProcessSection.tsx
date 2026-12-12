@@ -2,7 +2,8 @@ import React from 'react';
 import { CONSULTATIVE_METHODOLOGY, CLIENT_SECTORS } from '../data/companyData';
 import { DynamicIcon } from './DynamicIcon';
 import { DigitalSolutionsBlock } from './DigitalSolutionsBlock';
-import { Workflow, CheckCircle, ShieldCheck, ArrowRight } from 'lucide-react';
+import { JobOpportunitiesBlock } from './JobOpportunitiesBlock';
+import { Workflow, CheckCircle, ArrowRight } from 'lucide-react';
 
 interface ProcessSectionProps {
   onRequestQuote: () => void;
@@ -67,6 +68,9 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onRequestQuote }
 
         {/* Digital Solutions Block */}
         <DigitalSolutionsBlock onRequestQuote={onRequestQuote} />
+
+        {/* Job Opportunities Block */}
+        <JobOpportunitiesBlock />
 
         {/* Industrial Sectors Served */}
         <div className="rounded-2xl bg-slate-900 text-white p-8 sm:p-12">

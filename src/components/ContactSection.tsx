@@ -1,23 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { COMPANY_INFO, SERVICES_PORTFOLIO } from '../data/companyData';
 import { ContactFormData } from '../types';
-import { VacancyFlyersPanel } from './VacancyFlyersPanel';
 import {
   MapPin,
   Mail,
   Phone,
   MessageCircle,
-  Send,
   CheckCircle2,
-  ExternalLink,
   Linkedin,
   Facebook,
   Instagram,
-  Building,
-  User,
-  Briefcase,
-  Layers,
-  Sparkles,
 } from 'lucide-react';
 
 interface ContactSectionProps {
@@ -241,63 +233,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                     <span className="text-[11px] font-semibold mt-1">Instagram</span>
                   </a>
                 </div>
-              </div>
-            </div>
-
-            {/* Candidate / Job Seeker Box */}
-            <div className="rounded-2xl bg-gradient-to-br from-slate-800/95 via-slate-800/85 to-slate-900 border border-teal-500/30 p-6 shadow-lg relative overflow-hidden">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-400 mb-2">
-                <Briefcase className="w-4 h-4" />
-                <span>Oportunidades Laborales</span>
-              </div>
-              <h4 className="text-lg font-bold text-white mb-2">
-                ¿Te encuentras en búsqueda de empleo?
-              </h4>
-              <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                Conoce nuestras vacantes disponibles y envía tu hoja de vida a nuestra línea principal de WhatsApp o correo electrónico.
-              </p>
-
-              {/* Vacancy Flyers Gallery & Upload/Edit Manager */}
-              <VacancyFlyersPanel />
-
-              <div className="space-y-2.5">
-                <a
-                  href="https://wa.me/50487901466?text=Hola%20Optimum%20Talent,%20deseo%20enviar%20mi%20hoja%20de%20vida%20para%20sus%20vacantes%20disponibles."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-teal-500/30 hover:border-teal-400 transition-all text-white group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
-                      <MessageCircle className="w-4 h-4" />
-                    </div>
-                    <div className="text-left">
-                      <div className="text-[11px] text-slate-400 font-medium">Línea Principal WhatsApp</div>
-                      <div className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">+504 8790-1466</div>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-semibold text-teal-400 group-hover:translate-x-0.5 transition-transform shrink-0">
-                    Enviar CV →
-                  </span>
-                </a>
-
-                <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=Env%C3%ADo%20de%20Hoja%20de%20Vida%20-%20Optimum%20Talent&body=Hola%20equipo%20de%20Optimum%20Talent,%20adjunto%20mi%20hoja%20de%20vida%20para%20las%20vacantes%20disponibles.`}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 hover:border-amber-400/50 transition-all text-white group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <div className="text-left">
-                      <div className="text-[11px] text-slate-400 font-medium">Correo Electrónico</div>
-                      <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">{COMPANY_INFO.email}</div>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-semibold text-amber-400 group-hover:translate-x-0.5 transition-transform shrink-0">
-                    Enviar CV →
-                  </span>
-                </a>
               </div>
             </div>
           </div>

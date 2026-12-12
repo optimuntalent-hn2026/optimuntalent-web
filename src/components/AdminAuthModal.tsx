@@ -84,7 +84,7 @@ export const AdminAuthModal: React.FC = () => {
                   Soluciones Digitales
                 </a>
                 <a
-                  href="#contacto"
+                  href="#oportunidades-laborales"
                   onClick={closeAdminModal}
                   className="py-2.5 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs text-center transition-colors"
                 >
