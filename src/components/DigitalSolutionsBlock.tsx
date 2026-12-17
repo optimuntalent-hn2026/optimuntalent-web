@@ -63,7 +63,7 @@ const DIGITAL_SOLUTIONS: DigitalSolutionDefinition[] = [
     subtitle: 'Gestión Centralizada de Talento & Empleabilidad',
     badge: 'ATS + Inteligencia Artificial',
     description:
-      'Plataforma ATS que permite a las organizaciones tener sus procesos de reclutamiento, capacitación y desarrollo con tecnología centralizada. Combina captación por diversos medios, evaluaciones, inteligencia artificial y cobertura para empresas de Honduras y Centroamérica, además de permitir a las personas en búsqueda de empleo crear su perfil profesional y aplicar a las diversas plazas vacantes publicadas en la plataforma de manera totalmente gratuita.',
+      'Plataforma ATS que permite a las organizaciones tener sus procesos de reclutamiento con tecnología centralizada. Combina captación por diversos medios, evaluaciones, inteligencia artificial y cobertura para empresas de Honduras y Centroamérica, además de permitir a las personas en búsqueda de empleo crear su perfil profesional y aplicar a las diversas plazas vacantes publicadas en la plataforma de manera totalmente gratuita.',
     highlights: [
       'Reclutamiento, capacitación y desarrollo centralizados',
       'Captación multicanal, evaluaciones e IA en Centroamérica',
