@@ -5,8 +5,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/optimuntalent-web/',
-
+    base: '/',
+    
     plugins: [react(), tailwindcss()],
 
     resolve: {
