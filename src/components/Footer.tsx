@@ -6,10 +6,10 @@ import { MapPin, Mail, Phone, Linkedin, Facebook, Instagram, MessageCircle, Hear
 
 interface FooterProps {
   onSelectServiceForQuote: (serviceId: string) => void;
-  onOpenDesignGuide: () => void;
+  onOpenDesignGuide?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectServiceForQuote, onOpenDesignGuide }) => {
+export const Footer: React.FC<FooterProps> = ({ onSelectServiceForQuote }) => {
   const { isAdmin, openAdminModal } = useAuth();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -144,16 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectServiceForQuote, onOpenD
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>{COMPANY_INFO.phones[0].display} / {COMPANY_INFO.phones[1].display}</span>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={onOpenDesignGuide}
-                  className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 underline underline-offset-4 cursor-pointer"
-                >
-                  Consultar Guía de Estilo Visual UI & Arquitectura UX
-                </button>
+                <span>{COMPANY_INFO.phones[0].display}</span>
               </div>
             </div>
           </div>

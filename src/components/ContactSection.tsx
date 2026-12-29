@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { COMPANY_INFO, SERVICES_PORTFOLIO } from '../data/companyData';
 import { ContactFormData } from '../types';
 import {
@@ -10,6 +10,10 @@ import {
   Linkedin,
   Facebook,
   Instagram,
+  AlertCircle,
+  Copy,
+  Check,
+  ExternalLink,
 } from 'lucide-react';
 
 interface ContactSectionProps {
@@ -30,6 +34,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
 
   const [submitted, setSubmitted] = useState(false);
   const [submissionMethod, setSubmissionMethod] = useState<'whatsapp' | 'email' | 'form'>('form');
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [copiedMessage, setCopiedMessage] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (preselectedServiceId) {
@@ -43,6 +50,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (validationError) setValidationError(null);
   };
 
   const getServiceName = () => {
@@ -56,37 +64,84 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
     return found ? found.title : formData.serviceOfInterest;
   };
 
-  const buildMessageContent = () => {
+  const buildWhatsAppMessage = () => {
     return (
-      `*SOLICITUD DE ASESORÍA - OPTIMUM TALENT*\n\n` +
-      `*Nombre:* ${formData.fullName || 'No especificado'}\n` +
-      `*Cargo:* ${formData.role || 'No especificado'}\n` +
-      `*Empresa:* ${formData.companyName || 'No especificada'}\n` +
-      `*Correo:* ${formData.email || 'No especificado'}\n` +
-      `*Teléfono:* ${formData.phone || 'No especificado'}\n` +
+      `*SOLICITUD DE COTIZACIÓN - OPTIMUM TALENT*\n\n` +
+      `*Nombre:* ${formData.fullName.trim() || 'No especificado'}\n` +
+      `*Cargo:* ${formData.role.trim() || 'No especificado'}\n` +
+      `*Empresa:* ${formData.companyName.trim() || 'No especificada'}\n` +
+      `*Correo:* ${formData.email.trim() || 'No especificado'}\n` +
+      `*Teléfono:* ${formData.phone.trim() || 'No especificado'}\n` +
       `*Servicio de Interés:* ${getServiceName()}\n` +
       `*Tamaño de Empresa:* ${formData.companySize} colaboradores\n` +
-      `*Detalle / Reto:* ${formData.message || 'Deseo coordinar una llamada de diagnóstico preliminar.'}`
+      `*Detalle / Reto:* ${formData.message.trim() || 'Deseo coordinar una llamada de diagnóstico preliminar.'}`
     );
   };
 
-  const handleSendWhatsApp = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmissionMethod('whatsapp');
-    setSubmitted(true);
-    const text = encodeURIComponent(buildMessageContent());
-    const url = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${text}`;
-    window.open(url, '_blank');
+  const buildEmailMessage = () => {
+    return (
+      `SOLICITUD DE COTIZACIÓN - OPTIMUM TALENT\n\n` +
+      `Nombre: ${formData.fullName.trim() || 'No especificado'}\n` +
+      `Cargo: ${formData.role.trim() || 'No especificado'}\n` +
+      `Empresa: ${formData.companyName.trim() || 'No especificada'}\n` +
+      `Correo: ${formData.email.trim() || 'No especificado'}\n` +
+      `Teléfono: ${formData.phone.trim() || 'No especificado'}\n` +
+      `Servicio de Interés: ${getServiceName()}\n` +
+      `Tamaño de Empresa: ${formData.companySize} colaboradores\n` +
+      `Detalle / Reto: ${formData.message.trim() || 'Deseo coordinar una llamada de diagnóstico preliminar.'}`
+    );
   };
 
-  const handleSendEmail = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmissionMethod('email');
+  const emailSubject = `Solicitud de Cotización: ${getServiceName()} - ${formData.companyName.trim() || formData.fullName.trim() || 'Contacto'}`;
+  const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+  const mailtoUrl = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(buildEmailMessage())}`;
+  const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(COMPANY_INFO.email)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(buildEmailMessage())}`;
+
+  const validateForm = () => {
+    if (
+      !formData.fullName.trim() ||
+      !formData.role.trim() ||
+      !formData.companyName.trim() ||
+      !formData.email.trim() ||
+      !formData.phone.trim()
+    ) {
+      formRef.current?.reportValidity();
+      setValidationError('Por favor completa todos los campos obligatorios marcados con (*) antes de enviar tu solicitud.');
+      return false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      formRef.current?.reportValidity();
+      setValidationError('Ingresa una dirección de correo electrónico válida.');
+      return false;
+    }
+
+    setValidationError(null);
+    return true;
+  };
+
+  const handleLinkSubmit = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    method: 'whatsapp' | 'email'
+  ) => {
+    if (!validateForm()) {
+      e.preventDefault();
+      return;
+    }
+    setSubmissionMethod(method);
     setSubmitted(true);
-    const subject = encodeURIComponent(`Solicitud de Cotización: ${getServiceName()} - ${formData.companyName || formData.fullName || 'Contacto'}`);
-    const body = encodeURIComponent(buildMessageContent());
-    const mailtoUrl = `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
-    window.location.href = mailtoUrl;
+    setCopiedMessage(false);
+  };
+
+  const handleCopyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(buildEmailMessage());
+      setCopiedMessage(true);
+      window.setTimeout(() => setCopiedMessage(false), 3000);
+    } catch {
+      setCopiedMessage(false);
+    }
   };
 
   return (
@@ -164,7 +219,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Teléfonos / WhatsApp Oficiales
+                    Teléfono / WhatsApp Oficial
                   </div>
                   <div className="space-y-1 mt-1">
                     {COMPANY_INFO.phones.map((phone, idx) => (
@@ -253,17 +308,76 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                 </p>
               </div>
 
+              {validationError && (
+                <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 flex items-start gap-2.5 text-xs sm:text-sm">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>{validationError}</span>
+                </div>
+              )}
+
               {submitted && (
-                <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-sm">
-                    <strong className="font-bold block">¡Solicitud Procesada Exitosamente!</strong>
-                    Se ha abierto tu canal de comunicación preferido ({submissionMethod === 'whatsapp' ? 'WhatsApp' : 'Correo Electrónico'}). Si no se abrió automáticamente, puedes contactarnos al +504 8790-1466.
+                <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="text-xs sm:text-sm leading-relaxed">
+                      <strong className="font-bold block">¡Solicitud lista para enviar!</strong>
+                      {submissionMethod === 'whatsapp' ? (
+                        <>
+                          Se preparó tu mensaje para <strong>WhatsApp (+504 8790-1466)</strong>. Si no se abrió automáticamente, usa los accesos directos:
+                        </>
+                      ) : (
+                        <>
+                          Se preparó tu correo para <strong>{COMPANY_INFO.email}</strong>. Si no tienes un programa de correo predeterminado, puedes abrirlo en Gmail o copiar el mensaje:
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pl-8">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Abrir WhatsApp</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+
+                    <a
+                      href={gmailWebUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Enviar por Gmail</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyMessage()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {copiedMessage ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>¡Copiado!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-slate-600" />
+                          <span>Copiar mensaje</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
               )}
 
-              <form className="space-y-4">
+              <form ref={formRef} onSubmit={(e) => e.preventDefault()} className="space-y-4">
                 {/* Full Name & Role */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -413,26 +527,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
 
                 {/* Dual Submit Options */}
                 <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={handleSendWhatsApp}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-md shadow-amber-500/20 text-xs sm:text-sm transition-all cursor-pointer"
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => handleLinkSubmit(e, 'whatsapp')}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-md shadow-amber-500/20 text-xs sm:text-sm transition-all text-center cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4 fill-slate-950" />
-                    <span>Enviar a WhatsApp (+504)</span>
-                  </button>
+                    <MessageCircle className="w-4 h-4 fill-slate-950 shrink-0" />
+                    <span>Enviar por WhatsApp (+504 8790-1466)</span>
+                  </a>
 
-                  <button
-                    type="button"
-                    onClick={handleSendEmail}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs sm:text-sm transition-all cursor-pointer"
+                  <a
+                    href={mailtoUrl}
+                    onClick={(e) => handleLinkSubmit(e, 'email')}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs sm:text-sm transition-all text-center cursor-pointer"
                   >
-                    <Mail className="w-4 h-4 text-slate-700" />
+                    <Mail className="w-4 h-4 text-slate-700 shrink-0" />
                     <span>Enviar por Correo Formal</span>
-                  </button>
+                  </a>
                 </div>
 
-                <div className="text-center pt-2">
+                <div className="text-center pt-1">
+                  <p className="text-[11px] text-slate-500">
+                    Envío directo a <strong className="text-slate-700">+504 8790-1466</strong> o <strong className="text-slate-700">{COMPANY_INFO.email}</strong>
+                  </p>
+                </div>
+
+                <div className="text-center pt-1">
                   <span className="text-[11px] text-slate-400">
                     Confidencialidad absoluta garantizada bajo nuestros drivers de Integridad y Transparencia.
                   </span>

@@ -10,7 +10,6 @@ export const COMPANY_INFO = {
   email: 'servicioalcliente@optimuntalent.com',
   phones: [
     { display: '+504 8790-1466', raw: '+50487901466', label: 'Línea Principal & WhatsApp' },
-    { display: '+504 9572-5840', raw: '+50495725840', label: 'Consultoría Corporativa' },
   ],
   whatsappNumber: '50487901466',
   whatsappUrl: 'https://wa.me/50487901466',

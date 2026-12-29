@@ -398,7 +398,7 @@ export const DesignGuideModal: React.FC<DesignGuideModalProps> = ({ isOpen, onCl
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="font-bold text-slate-900">Integración Directa con Canales de Contacto:</strong>
-                    Generador dinámico de URL para WhatsApp con codificación de mensajes estructurados (nombre, cargo, empresa, servicio y reto). Enlaces directos a los perfiles oficiales de LinkedIn, Facebook, Instagram y teléfono de Honduras (+504 8790-1466 / +504 9572-5840).
+                    Generador dinámico de URL para WhatsApp con codificación de mensajes estructurados (nombre, cargo, empresa, servicio y reto). Enlaces directos a los perfiles oficiales de LinkedIn, Facebook, Instagram y teléfono de Honduras (+504 8790-1466).
                   </div>
                 </div>
 
