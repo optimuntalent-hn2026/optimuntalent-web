@@ -7,7 +7,7 @@ export const COMPANY_INFO = {
   tagline: 'Transformamos el potencial humano en resultados estratégicos sostenibles',
   location: 'San Pedro Sula, Cortés, Honduras',
   addressDescription: 'Zona Corporativa & Empresarial, San Pedro Sula, Cortés, Honduras',
-  email: 'optimuntalent@gmail.com',
+  email: 'servicioalcliente@optimuntalent.com',
   phones: [
     { display: '+504 8790-1466', raw: '+50487901466', label: 'Línea Principal & WhatsApp' },
     { display: '+504 9572-5840', raw: '+50495725840', label: 'Consultoría Corporativa' },

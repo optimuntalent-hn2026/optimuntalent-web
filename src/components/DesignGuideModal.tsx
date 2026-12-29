@@ -198,7 +198,7 @@ export const DesignGuideModal: React.FC<DesignGuideModalProps> = ({ isOpen, onCl
                     <span>Formulario de Contacto B2B con Dualidad WhatsApp/Email & Redes</span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 pl-8">
-                    Formulario con validación de roles, empresa y tamaño de plantilla; envío inmediato hacia WhatsApp y correo formal hacia optimuntalent@gmail.com; enlaces oficiales a LinkedIn, Facebook e Instagram.
+                    Formulario con validación de roles, empresa y tamaño de plantilla; envío inmediato hacia WhatsApp y correo formal hacia servicioalcliente@optimuntalent.com; enlaces oficiales a LinkedIn, Facebook e Instagram.
                   </p>
                 </div>
               </div>

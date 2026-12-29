@@ -177,13 +177,13 @@ export const Hero: React.FC<HeroProps> = ({ onExploreServices, onRequestQuote })
               </div>
 
               {/* Quick Contact Footer inside Card */}
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
-                <span className="flex items-center gap-1.5">
+              <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                <span className="flex items-center gap-1.5 shrink-0">
                   <Phone className="w-3.5 h-3.5 text-amber-400" />
                   <span>+504 8790-1466</span>
                 </span>
-                <span className="text-slate-400">
-                  optimuntalent@gmail.com
+                <span className="text-slate-400 break-all">
+                  servicioalcliente@optimuntalent.com
                 </span>
               </div>
             </div>
